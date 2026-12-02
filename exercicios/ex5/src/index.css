@@ -1,0 +1,11 @@
+body {
+    text-align: center;
+    padding: 50px;
+}
+
+p {
+    background-color: blue;
+    padding: 10px;
+    color: white;
+    border-radius: 10px;
+}
