@@ -1,0 +1,9 @@
+.lista {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    list-style: none;
+    color: blue;
+    font-size: 2em;
+    cursor: pointer;
+}
