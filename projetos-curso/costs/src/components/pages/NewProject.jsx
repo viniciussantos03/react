@@ -7,7 +7,7 @@ function NewProject() {
         <div className={style.newproject_container}>
             <h1>Criar projeto</h1>
             <p>Crie seus projetos para depois adicionar serviços</p>
-            <ProjectForm />
+            <ProjectForm btnText='Criar Projeto'/>
         </div>
     )
 }
