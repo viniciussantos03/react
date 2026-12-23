@@ -5,7 +5,11 @@ function Input({ type, name, text, placeholder, handleOnChange, value }) {
         <div className={style.form_control}>
             <label htmlFor={name}>{text}</label>
             <input 
-            type={type} name={name} id={name} placeholder={placeholder} onChange={handleOnChange}
+            type={type} 
+            name={name} 
+            id={name} 
+            placeholder={placeholder} 
+            onChange={handleOnChange}
             value={value}
             />
         </div>
