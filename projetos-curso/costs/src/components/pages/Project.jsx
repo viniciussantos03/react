@@ -1,9 +1,12 @@
 import style from './Project.module.css'
 
-import { useParams } from 'react-router'
+import { Form, useParams } from 'react-router'
 import { useEffect, useState } from 'react'
 import Loading from '../layout/Loading'
 import Container from '../layout/Container'
+import Message from '../layout/Message'
+
+import ProjectForm from '../projects/ProjectForm'
 
 function Project() {
  
@@ -11,6 +14,9 @@ function Project() {
 
     const[project, setProject] = useState([])
     const[showProjectForm, setShowProjectForm] = useState(false)
+    const[showServiceForm, setShowServiceForm] = useState(false)
+    const[message, setMessage] = useState()
+    const[type, setType] = useState()
 
     useEffect(() => {
 
@@ -38,12 +44,45 @@ function Project() {
 
     }
 
+    function toggleServiceForm() {
+
+        setShowServiceForm(!showProjectForm)
+
+    }
+
+    function editPost(project) {
+        setMessage('')
+        if(project.budget < project.cost) {
+            setMessage('O orçamento não pode ser menor que o custo do projeto')
+            setType('error')
+            return false
+        }
+
+        fetch(`http://localhost:3000/projects/${project.id}`, {
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json', 
+            },
+            body: JSON.stringify(project),
+        })
+        .then((resp) => resp.json())
+        .then((data) => {
+            setProject(data)
+            setShowProjectForm(false)
+            setMessage('Projeto atualizado')
+            setType('success')
+            
+        })
+        .catch(err => console.log(err))
+    }
+
     return ( 
         <>
           { project.name ? (
 
             <div className={style.project_details}>
                 <Container  customClass='column'>
+                    {message && <Message type={type} msg={message} />}
                     <div className={style.details_container}>
                         <h1>Projeto: {project.name}</h1>
                         <button className={style.btn} onClick={toggleProjectForm}>
@@ -63,10 +102,23 @@ function Project() {
                             </div>
                         ) : (
                             <div className={style.project_info}>
-                                <p>detalhes do projeto</p>
+                                <ProjectForm handleSubmit={editPost} btnText='Concluir edição' projectData={project}/>
                             </div>
                         )}
                     </div>
+                    <div className={style.service_form_container}>
+                            <h2>Adicione um serviço:</h2>
+                            <button className={style.btn} onClick={toggleServiceForm}>
+                            {!showServiceForm ? 'Adicionar serviço' : 'Fechar'}
+                        </button>
+                        <div className={style.project_info}>
+                            {showServiceForm && <div>Formulário de serviço</div>}
+                        </div>
+                        </div>
+                        <h2>Serviços</h2>
+                        <div style={{ textAlign: 'left', width: '100%' }}>
+                            <p>Itens de serviços</p>
+                        </div>
                 </Container>
             </div>
 
